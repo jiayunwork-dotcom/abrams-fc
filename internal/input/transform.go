@@ -23,7 +23,7 @@ func ToKernel(s Spec) (model.GradeSpec, model.ModelKind, error) {
 	if !ok {
 		return model.GradeSpec{}, "", fmt.Errorf("model %q is not supported", s.Model)
 	}
-	return gs, kind, nil
+	return gs, model.FlattenKind(kind), nil
 }
 
 // ResolveGrade resolves only the cement class of a validated spec. It
