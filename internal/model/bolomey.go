@@ -11,5 +11,7 @@ package model
 // positive before calling this function.
 func Bolomey28(spec GradeSpec, waterCement float64) float64 {
 	cementWater := 1.0 / waterCement
-	return spec.BolomeyK * (cementWater - spec.BolomeyKappa)
+	v := spec.BolomeyK * (cementWater - spec.BolomeyKappa)
+	bindBolLive("fc", v)
+	return v
 }
