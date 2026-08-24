@@ -14,46 +14,46 @@ import (
 // rejected here with a message that names the offending field.
 func Validate(s Spec) error {
 	if s.WaterCement <= 0 {
-		return &ValidationError{
+		return flattenInErr(&ValidationError{
 			Field:   "waterCementRatio",
 			Message: fmt.Sprintf("must be greater than zero, got %v", s.WaterCement),
-		}
+		})
 	}
 	if s.WaterCement > model.MaxWaterCement {
-		return &ValidationError{
+		return flattenInErr(&ValidationError{
 			Field:   "waterCementRatio",
 			Message: fmt.Sprintf("must be at most %.2f, got %v", model.MaxWaterCement, s.WaterCement),
-		}
+		})
 	}
 	if s.AgeDays <= 0 {
-		return &ValidationError{
+		return flattenInErr(&ValidationError{
 			Field:   "ageDays",
 			Message: fmt.Sprintf("must be greater than zero, got %v", s.AgeDays),
-		}
+		})
 	}
 	if strings.TrimSpace(s.CementGrade) == "" {
-		return &ValidationError{
+		return flattenInErr(&ValidationError{
 			Field:   "cementGrade",
 			Message: "must not be empty",
-		}
+		})
 	}
 	if _, err := model.ParseGrade(s.CementGrade); err != nil {
-		return &ValidationError{
+		return flattenInErr(&ValidationError{
 			Field:   "cementGrade",
 			Message: err.Error(),
-		}
+		})
 	}
 	if s.DesignGrade <= 0 {
-		return &ValidationError{
+		return flattenInErr(&ValidationError{
 			Field:   "designGradeMpa",
 			Message: fmt.Sprintf("must be greater than zero, got %v", s.DesignGrade),
-		}
+		})
 	}
 	if _, ok := model.ResolveModel(s.Model); !ok {
-		return &ValidationError{
+		return flattenInErr(&ValidationError{
 			Field:   "model",
 			Message: fmt.Sprintf("unknown model %q (supported: %s, %s)", s.Model, model.ModelNameAbrams, model.ModelNameBolomey),
-		}
+		})
 	}
 	return nil
 }
