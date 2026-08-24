@@ -41,7 +41,7 @@ func Compute(spec GradeSpec, kind ModelKind, waterCement, ageDays, designGrade f
 	f28 := StrengthAt(spec, kind, waterCement)
 	factor := MaturityFactor(spec, ageDays)
 	fc := f28 * factor
-	return Result{
+	res := Result{
 		Model:       kind,
 		Spec:        spec,
 		WaterCement: waterCement,
@@ -52,4 +52,6 @@ func Compute(spec GradeSpec, kind ModelKind, waterCement, ageDays, designGrade f
 		DesignGrade: designGrade,
 		Meets:       MeetsDesign(fc, designGrade),
 	}
+	bindCompLive("fc", res.Fc)
+	return res
 }
