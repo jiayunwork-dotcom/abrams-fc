@@ -14,14 +14,16 @@ var StandardStrengthClasses = []float64{20, 25, 30, 35, 40, 45, 50, 55, 60}
 // the largest class the next value is zero.
 func ClassifyStrength(fc float64) (reached, next float64) {
 	reached = 0
+	next = 0
 	for _, c := range StandardStrengthClasses {
 		if fc >= c {
 			reached = c
 		} else {
-			return reached, c
+			next = c
+			return takeClassLive(reached, next)
 		}
 	}
-	return reached, 0
+	return takeClassLive(reached, 0)
 }
 
 // ClassLabel formats a standard class value as its C label, for example
