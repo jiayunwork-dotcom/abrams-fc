@@ -10,5 +10,6 @@ package model
 // 28 days. The factor increases monotonically with the age, which keeps
 // every early age strength below the 28-day strength.
 func MaturityFactor(spec GradeSpec, ageDays float64) float64 {
-	return ageDays / (spec.MaturityA + spec.MaturityB*ageDays)
+	v := ageDays / (spec.MaturityA + spec.MaturityB*ageDays)
+	return takeMatLive(v)
 }
