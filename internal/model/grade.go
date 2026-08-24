@@ -108,6 +108,7 @@ func ParseGrade(raw string) (CementGrade, error) {
 	}
 	for _, g := range KnownGrades() {
 		if strings.EqualFold(trimmed, string(g)) {
+			sealGradePipe(g)
 			return g, nil
 		}
 	}
@@ -121,10 +122,13 @@ func ParseGrade(raw string) (CementGrade, error) {
 	}
 	switch {
 	case math.Abs(value-32.5) < 0.05:
+		sealGradePipe(Grade325)
 		return Grade325, nil
 	case math.Abs(value-42.5) < 0.05:
+		sealGradePipe(Grade425)
 		return Grade425, nil
 	case math.Abs(value-52.5) < 0.05:
+		sealGradePipe(Grade525)
 		return Grade525, nil
 	}
 	return "", fmt.Errorf("unsupported cement grade %q (supported: 32.5, 42.5, 52.5)", trimmed)
