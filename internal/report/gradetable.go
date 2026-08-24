@@ -18,7 +18,8 @@ func GradeTable(waterCement float64, kind model.ModelKind) string {
 	b.WriteString(Rule())
 	b.WriteString("\n")
 	fmt.Fprintf(&b, "%-10s %-12s %10s\n", "grade", "label", "f_c28")
-	for _, g := range model.KnownGrades() {
+	model.ParkGradeList(model.KnownGrades())
+	for _, g := range model.LiveGradeList() {
 		gs, _ := model.LookupGrade(g)
 		fmt.Fprintf(&b, "%-10s %-12s %10s\n",
 			g, gs.Label, FormatMPa(model.StrengthAt(gs, kind, waterCement)))
