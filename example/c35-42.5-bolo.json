@@ -1,0 +1,7 @@
+{
+  "waterCementRatio": 0.5,
+  "cementGrade": "42.5",
+  "ageDays": 28,
+  "designGradeMpa": 35,
+  "model": "bolomey"
+}

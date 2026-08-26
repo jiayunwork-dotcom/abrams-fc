@@ -1,0 +1,7 @@
+{
+  "waterCementRatio": 0.5,
+  "cementGrade": "32.5",
+  "ageDays": 28,
+  "designGradeMpa": 30,
+  "model": "abrams"
+}
