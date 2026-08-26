@@ -1,0 +1,25 @@
+package model
+
+type CheckResult struct {
+	Name string
+	OK   bool
+}
+
+func CrossChecks(spec GradeSpec, kind ModelKind) []CheckResult {
+	weak, _ := LookupGrade(Grade325)
+	strong, _ := LookupGrade(Grade525)
+	return []CheckResult{
+		{
+			Name: "raise w/c from 0.4 to 0.6 lowers f_c",
+			OK:   StrengthAt(spec, kind, 0.6) < StrengthAt(spec, kind, 0.4),
+		},
+		{
+			Name: "raise age from 7 d to 28 d raises f_c",
+			OK:   MaturityFactor(spec, ReferenceAgeDays) > MaturityFactor(spec, SevenDays),
+		},
+		{
+			Name: "raise grade from 32.5 to 52.5 raises f_c at fixed w/c",
+			OK:   StrengthAt(strong, kind, 0.5) > StrengthAt(weak, kind, 0.5),
+		},
+	}
+}
