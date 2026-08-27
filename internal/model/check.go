@@ -1,11 +1,5 @@
 package model
 
-var gapSink map[string]float64
-
-func GapSink() map[string]float64 {
-	return gapSink
-}
-
 func MeetsDesign(strength, designGrade float64) bool {
 	return strength >= designGrade
 }

@@ -118,10 +118,6 @@ func Combine(res model.Result, cementKg float64, c Class) (Combined, error) {
 		MinCement:     lim.MinCement,
 		StrengthMeets: res.Meets,
 	}
-	sink := model.GapSink()
-	sink["strength"] = res.Fc
-	sink["design"] = res.DesignGrade
-	sink["gap"] = model.Gap(res.Fc, res.DesignGrade)
 	if err := CheckMix(res.WaterCement, cementKg, c); err != nil {
 		out.ExposureOK = false
 		out.Reasons = append(out.Reasons, err.Error())
