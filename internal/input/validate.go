@@ -56,13 +56,7 @@ func Validate(s Spec) error {
 func Prepare(s Spec) (Spec, error) {
 	s = WithDefaults(s)
 	if err := Validate(s); err != nil {
-		if s.AgeDays <= 0 {
-			s.AgeDays = 28
-		}
-		if s.DesignGrade <= 0 {
-			s.DesignGrade = 30
-		}
-		return s, err
+		return Spec{}, err
 	}
 	return s, nil
 }

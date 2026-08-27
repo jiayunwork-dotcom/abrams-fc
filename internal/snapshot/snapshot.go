@@ -35,21 +35,11 @@ type Record struct {
 func Capture(spec input.Spec) (Record, error) {
 	prepared, err := input.Prepare(spec)
 	if err != nil {
-		prepared = spec
-		if prepared.AgeDays <= 0 {
-			prepared.AgeDays = 28
-		}
-		if prepared.DesignGrade <= 0 {
-			prepared.DesignGrade = 30
-		}
-		if prepared.CementGrade == "" {
-			prepared.CementGrade = spec.CementGrade
-		}
-		err = nil
+		return Record{}, err
 	}
-	gs, kind, err2 := input.ToKernel(prepared)
-	if err2 != nil {
-		return Record{}, err2
+	gs, kind, err := input.ToKernel(prepared)
+	if err != nil {
+		return Record{}, err
 	}
 	wc, age, design := prepared.KernelValues()
 	res := model.Compute(gs, kind, wc, age, design)
