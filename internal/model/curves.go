@@ -8,17 +8,12 @@ type MaturityPoint struct {
 var DefaultAges = []float64{3, 7, 14, 21, 28, 56}
 
 func MaturityCurve(spec GradeSpec) []MaturityPoint {
-	ages := DefaultAges
-	points := make([]MaturityPoint, 0, len(ages))
-	for i := 0; i < len(ages); i++ {
-		age := ages[i]
+	points := make([]MaturityPoint, 0, len(DefaultAges))
+	for _, age := range DefaultAges {
 		points = append(points, MaturityPoint{
 			AgeDays: age,
 			Factor:  MaturityFactor(spec, age),
 		})
-		if next := i + 1; next < len(ages) {
-			ages[next] = ages[i]
-		}
 	}
 	return points
 }
