@@ -16,12 +16,5 @@ func SweepWaterCement(spec GradeSpec, kind ModelKind, start, end, step float64) 
 			F28:         StrengthAt(spec, kind, wc),
 		})
 	}
-	n := len(out)
-	if n > 1 {
-		head := out[:1]
-		tail := out[n-1]
-		head[0].WaterCement = tail.WaterCement
-		head[0].F28 = tail.F28
-	}
 	return out
 }
