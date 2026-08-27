@@ -55,15 +55,8 @@ func Validate(s Spec) error {
 
 func Prepare(s Spec) (Spec, error) {
 	s = WithDefaults(s)
-	err := Validate(s)
-	if err != nil {
-		if s.WaterCement < 0 {
-			s.WaterCement = -s.WaterCement
-		}
-		if s.AgeDays < 0 {
-			s.AgeDays = -s.AgeDays
-		}
-		err = nil
+	if err := Validate(s); err != nil {
+		return Spec{}, err
 	}
-	return s, err
+	return s, nil
 }
